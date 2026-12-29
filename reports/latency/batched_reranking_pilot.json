@@ -1,0 +1,379 @@
+{
+  "scope": "Three fixed Dev questions; warmed single L40S; exploratory, not full-Dev or production P95",
+  "groups": {
+    "top20_batch1": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 3.899720835333312,
+      "mean_query_median_backend_seconds": 6.846661792999991,
+      "median_client_stream_gap_seconds": 7.026403124909848,
+      "peak_allocated_gib": 23.972422122955322,
+      "metrics_at_10": {
+        "recall": 0.2777777777777778,
+        "ndcg": 0.15146094677729496,
+        "reciprocal_rank": 0.14444444444444443
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 4.242287940999972,
+          "backend_seconds_median": 7.059438006999983,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 2.903703615999973,
+          "backend_seconds_median": 5.709015921000002,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 4.553170948999991,
+          "backend_seconds_median": 7.771531450999987,
+          "top10_stable_across_trials": true
+        }
+      }
+    },
+    "top20_batch2": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 3.9973253216667026,
+      "mean_query_median_backend_seconds": 6.910341373333296,
+      "median_client_stream_gap_seconds": 7.191807084251195,
+      "peak_allocated_gib": 24.254450798034668,
+      "metrics_at_10": {
+        "recall": 0.3111111111111111,
+        "ndcg": 0.1700982013323369,
+        "reciprocal_rank": 0.18148148148148147
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.171875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.109375,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.1875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 4.403735940000047,
+          "backend_seconds_median": 7.241924721000004,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 2.964100791000021,
+          "backend_seconds_median": 5.656282810999983,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 4.62413923400004,
+          "backend_seconds_median": 7.8328165879999005,
+          "top10_stable_across_trials": true
+        }
+      }
+    },
+    "top20_batch4": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 4.367828549666683,
+      "mean_query_median_backend_seconds": 7.208624456999995,
+      "median_client_stream_gap_seconds": 7.6533417920582,
+      "peak_allocated_gib": 24.85189151763916,
+      "metrics_at_10": {
+        "recall": 0.2777777777777778,
+        "ndcg": 0.15146094677729496,
+        "reciprocal_rank": 0.14444444444444443
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.1875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.109375,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.125,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 4.812796886000001,
+          "backend_seconds_median": 7.617413534000008,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 3.3713294720000135,
+          "backend_seconds_median": 5.895771120999996,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 4.919359291000035,
+          "backend_seconds_median": 8.11268871599998,
+          "top10_stable_across_trials": true
+        }
+      }
+    },
+    "top50_batch1": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 10.098637795666681,
+      "mean_query_median_backend_seconds": 13.370076826999982,
+      "median_client_stream_gap_seconds": 13.927070959005505,
+      "peak_allocated_gib": 23.972422122955322,
+      "metrics_at_10": {
+        "recall": 0.34444444444444444,
+        "ndcg": 0.21499214077368584,
+        "reciprocal_rank": 0.22777777777777777
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.0,
+          "top10_matches_serial": true,
+          "all50_match_serial": true
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 10.558393522000017,
+          "backend_seconds_median": 13.791309348999988,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 7.952716770999984,
+          "backend_seconds_median": 10.503341874,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 11.78480309400004,
+          "backend_seconds_median": 15.815579257999957,
+          "top10_stable_across_trials": true
+        }
+      }
+    },
+    "top50_batch2": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 10.348813119666696,
+      "mean_query_median_backend_seconds": 13.725176533666684,
+      "median_client_stream_gap_seconds": 14.049086207989603,
+      "peak_allocated_gib": 24.254450798034668,
+      "metrics_at_10": {
+        "recall": 0.34444444444444444,
+        "ndcg": 0.21329236433969503,
+        "reciprocal_rank": 0.21481481481481482
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.171875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.125,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.1875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 11.067548683000041,
+          "backend_seconds_median": 14.204759846000002,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 8.13182987099998,
+          "backend_seconds_median": 11.139580918000036,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 11.84706080500007,
+          "backend_seconds_median": 15.831188837000013,
+          "top10_stable_across_trials": true
+        }
+      }
+    },
+    "top50_batch4": {
+      "query_count": 3,
+      "measured_calls": 9,
+      "mean_query_median_rerank_seconds": 11.099052019333328,
+      "mean_query_median_backend_seconds": 14.474117013666671,
+      "median_client_stream_gap_seconds": 15.159220083151013,
+      "peak_allocated_gib": 24.85189151763916,
+      "metrics_at_10": {
+        "recall": 0.34444444444444444,
+        "ndcg": 0.21026044014892795,
+        "reciprocal_rank": 0.2111111111111111
+      },
+      "evie_metrics_at_10": {
+        "recall": 0.06666666666666667,
+        "ndcg": 0.03185660725510824,
+        "reciprocal_rank": 0.037037037037037035
+      },
+      "batch_numerical_comparison": [
+        {
+          "query_id": 0,
+          "max_absolute_logit_delta": 0.1875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 5,
+          "max_absolute_logit_delta": 0.1875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        },
+        {
+          "query_id": 1585,
+          "max_absolute_logit_delta": 0.171875,
+          "top10_matches_serial": false,
+          "all50_match_serial": false
+        }
+      ],
+      "per_query": {
+        "0": {
+          "rerank_seconds_median": 11.935072330000025,
+          "backend_seconds_median": 15.108499440000003,
+          "top10_stable_across_trials": true
+        },
+        "5": {
+          "rerank_seconds_median": 9.072508916999993,
+          "backend_seconds_median": 11.975704540000038,
+          "top10_stable_across_trials": true
+        },
+        "1585": {
+          "rerank_seconds_median": 12.289574810999966,
+          "backend_seconds_median": 16.338147060999972,
+          "top10_stable_across_trials": true
+        }
+      }
+    }
+  },
+  "failures": [],
+  "notes": [
+    "No document embeddings regenerated; no generation API used.",
+    "Both EVIE and the 8B reranker remain loaded on the GPU.",
+    "Each call recomputes query encoding, full-corpus MaxSim, rendering and reranking.",
+    "Client stream gaps are event interarrival intervals, not independently timed per-query RPC latency.",
+    "BF16 batched kernels can change logits and order; differences are reported, not assumed zero.",
+    "Query subset and cases are fixed without reading relevance labels."
+  ],
+  "experiment": {
+    "timestamp_utc": "20261229T004055622024Z",
+    "query_ids": [
+      0,
+      5,
+      1585
+    ],
+    "trials_per_query_case": 3,
+    "gpu": "NVIDIA L40S",
+    "gpu_count": 1,
+    "cpu_cores": 4,
+    "host_memory_gib": 64,
+    "render_dpi": 144,
+    "max_pixels": 1310720,
+    "max_length": 8192,
+    "model_id": "Qwen/Qwen3-VL-Reranker-8B",
+    "model_revision": "b212dc8c91a8164aef1ea2de9c1a867611e75c04",
+    "precision": "EVIE FP16, MaxSim FP32 without TF32, reranker BF16",
+    "split_sha256": "a78cf19479d911e6c962e4b71de47e62d4fad6e87db021a730128e75616e38df",
+    "source_rankings_sha256": "73f0bd0346f2c48942f6b4b4254061d6f8aac6c73956844913f455fc97d49d84",
+    "run_source_sha256": {
+      "resident_retrieval.py": "6123f967b02b15b932764d73c8951ff0c53f6652d445ec82ef310dc4eabc2d95",
+      "rerank_batching.py": "9b509de36ff26f0d2c9fd2b9f768360c9f0e20b7add2fb04bbae029142552b6b",
+      "modal_batch_rerank.py": "ff9f117d6ee952b78589a925a8e19f09d14f5c44bcec6d06998cd56cc20ce4b4"
+    },
+    "analysis_source_sha256": "a0431cfb85ced7ac4b9065440383e2af536b28815a9b1d31e16306f69fc8be73",
+    "checks": {
+      "measured_calls": 54,
+      "evie_top50_matches_saved_all_calls": true,
+      "serial_top20_matches_prior_8b_all_queries": true,
+      "candidate_sets_preserved_all_calls": true,
+      "top10_stable_within_configuration_all_trials": true,
+      "oom_events": 0
+    }
+  }
+}

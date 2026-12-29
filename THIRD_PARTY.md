@@ -25,6 +25,9 @@ their inclusion in this reference table does not grant additional permissions.
 | ColPali / ColQwen tooling | https://github.com/illuin-tech/colpali |
 | Qwen3-VL-Reranker-8B | https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B |
 | Qwen3-VL-Reranker-2B | https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B |
+| JEV / AutoTrust decision model | https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B |
+| Atlas3D JEV Q4 GGUF conversion and runtime patch | https://huggingface.co/Atlas3D/JEV-27B-VL-GGUF |
+| llama.cpp runtime | https://github.com/ggml-org/llama.cpp |
 | Modal | https://modal.com/ |
 
 Model revisions and runtime settings for the selected pipeline are recorded in
