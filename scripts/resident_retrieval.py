@@ -109,11 +109,14 @@ class ResidentRetriever:
         self.model_load_seconds = perf_counter() - started
         self.calls = 0
 
-    def query(self, question):
+    def query(self, question, rerank_top_n=20, rerank_batch_size=1):
         import pymupdf
         from PIL import Image
         from evie_pilot import validate_vectors, DPI
-        from rerank_evie import strict_tokenize, INSTRUCTION
+        from rerank_batching import score_images
+
+        if rerank_top_n not in (20, 50) or rerank_batch_size not in (1, 2, 4, 8):
+            raise ValueError("Use top 20/50 and batch size 1/2/4/8")
 
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
@@ -141,29 +144,20 @@ class ResidentRetriever:
         search_seconds = perf_counter() - checkpoint
         checkpoint = perf_counter()
         images = []
-        for page in initial[:20]:
+        for page in initial[:rerank_top_n]:
             with pymupdf.open(self.root / "pdfs" / page["file_name"]) as pdf:
                 pix = pdf[page["page_number_in_doc"]].get_pixmap(dpi=DPI, colorspace=pymupdf.csRGB, alpha=False)
                 images.append(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
         render_seconds = perf_counter() - checkpoint
         checkpoint = perf_counter()
-        margins = {}
-        for page, picture in zip(initial[:20], images):
-            messages = self.ranker.format_mm_instruction(question, None, None, None, picture, None, instruction=INSTRUCTION)
-            inputs, length = strict_tokenize(self.ranker, [messages])
-            inputs = inputs.to("cuda")
-            self.ranker.model.rope_deltas = None
-            with torch.inference_mode():
-                hidden = self.ranker.model(**inputs, use_cache=False).last_hidden_state[:, -1]
-                margin = self.ranker.score_linear(hidden).float().reshape(-1)
-                if margin.numel() != 1 or not torch.isfinite(margin).all():
-                    raise ValueError("Invalid relevance margin")
-                margins[page["corpus_id"]] = float(margin[0])
+        logits, token_lengths = score_images(self.ranker, question, images, rerank_batch_size)
+        margins = {page["corpus_id"]: logit for page, logit in
+                   zip(initial[:rerank_top_n], logits, strict=True)}
         torch.cuda.synchronize()
         rerank_seconds = perf_counter() - checkpoint
-        head = sorted(initial[:20], key=lambda p: (-margins[p["corpus_id"]], p["rank"]))
+        head = sorted(initial[:rerank_top_n], key=lambda p: (-margins[p["corpus_id"]], p["rank"]))
         final = [{**p, "evie_rank": p["rank"], "rank": rank,
-                  "reranker_logit": margins.get(p["corpus_id"])} for rank, p in enumerate(head + initial[20:], 1)]
+                  "reranker_logit": margins.get(p["corpus_id"])} for rank, p in enumerate(head + initial[rerank_top_n:], 1)]
         total_seconds = perf_counter() - started
         self.calls += 1
         return {"query": question, "call_number": self.calls, "indexed_pages": len(self.records),
@@ -171,6 +165,9 @@ class ResidentRetriever:
                 "render_seconds": render_seconds, "rerank_seconds": rerank_seconds,
                 "total_seconds": total_seconds, "initial_top50": initial, "final_top50": final,
                 "peak_cuda_allocated_gib": torch.cuda.max_memory_allocated() / 1024**3,
+                "peak_cuda_reserved_gib": torch.cuda.max_memory_reserved() / 1024**3,
+                "rerank_top_n": rerank_top_n, "rerank_batch_size": rerank_batch_size,
+                "reranker_input_tokens": token_lengths,
                 "gpu": torch.cuda.get_device_name(0), "gpu_count": torch.cuda.device_count(),
                 "index_load_seconds_excluded": self.index_load_seconds,
                 "model_load_seconds_excluded": self.model_load_seconds,

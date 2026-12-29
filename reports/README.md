@@ -20,8 +20,14 @@ relicense those materials.
 - `official/corpus_ids.json`: the 5,244 corpus IDs in the search scope.
 - `dev/comparison.csv`: historical 226-query experiments. These are not the
   full-English final results; MRR cutoffs also differ from the official replay.
+- `dev/jev_int4_pilot.json`: a separate three-question JEV Q4 top-16 pilot,
+  including a Qwen baseline over matched candidates and Modal CPU evaluation.
+  These metrics are not full-Dev or full-English benchmark results.
 - `latency/single_l40s_query_0.json`: three warm, recomputed trials of one
   development query, excluding initialization and answer generation.
+- `latency/batched_reranking_pilot.json`: exploratory three-query comparison of
+  top-20/top-50 reranking with batch sizes 1/2/4, including numerical differences.
+  This is a separate query sample from the full official benchmark.
 - `replay_settings.json`: dataset metadata checksums, query groups and run paths.
 - `manifest.json`: SHA-256 checksums of the machine-readable release artifacts.
 

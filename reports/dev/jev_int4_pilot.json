@@ -1,0 +1,836 @@
+{
+  "scope": "Three fixed Dev questions, not a full-Dev benchmark; stored EVIE candidate replay",
+  "experiment": "JEV Q4 top16; three fixed Dev questions; existing EVIE candidates",
+  "timestamp_utc": "20261229T031457814805Z",
+  "settings": {
+    "model_id": "Atlas3D/JEV-27B-VL-GGUF",
+    "revision": "7e54358bff6e3d3a71a2b69d56b842bdcd87acf3",
+    "quantization": "Q4_K_M",
+    "projector": "mmproj-BF16.gguf",
+    "files": {
+      "JEV-27B-VL-Q4_K_M.gguf": "0f3991bc19b3eb56e3d449de07c7f13bced03bc19033a9b2bf34ec7f91af4e4e",
+      "mmproj-BF16.gguf": "e019e9f6cbac791941d23eb81475077472fedcf28c32d9e8773ae16c89f9ab48"
+    },
+    "engine_commit": "bed0a856606ee4a24a164066f73d2379447033f5",
+    "patch_sha256": "adb6c8a5bfcf88d9fce7a7f529cfaee0ca140caa41462af83e715324915f0c91",
+    "query_ids": [
+      0,
+      5,
+      1585
+    ],
+    "selection": "Existing deterministic Dev pilot; no qrels-based selection",
+    "split_sha256": "a78cf19479d911e6c962e4b71de47e62d4fad6e87db021a730128e75616e38df",
+    "index_fingerprint": "a56371ac86dd6f3c22c71e1a77649dff85858ace77f1e2453b7876caec0c73a1",
+    "candidate_depth": 16,
+    "candidate_order": "EVIE top16",
+    "tail_policy": "Keep EVIE ranks 17\u201350",
+    "page_max_side": 896,
+    "jpeg_quality": 85,
+    "trials": 3,
+    "additional_engine_change": "Raise DECISION_MAX_IMAGES from 8 to 16; decision readout unchanged",
+    "source_sha256": {
+      "jev_int4.py": "84afb367e948f65377b8df809632eb8d759645fa6c259897730d58ac760d7257",
+      "modal_jev_int4.py": "8ca16704b1373fd6297213d8acaf10a13c2c729a317c5388b4791aaa6528303c"
+    }
+  },
+  "modal_cpu_evaluation": {
+    "scope": "Three fixed Dev questions; saved predictions evaluated on a separate Modal CPU worker",
+    "query_ids": [
+      0,
+      5,
+      1585
+    ],
+    "metrics_at_k": {
+      "evie": {
+        "5": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "reciprocal_rank": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "recall": 0.06666666666666667,
+          "ndcg": 0.03185660725510824,
+          "reciprocal_rank": 0.037037037037037035,
+          "precision": 0.06666666666666667
+        },
+        "20": {
+          "recall": 0.5888888888888889,
+          "ndcg": 0.2505907964418066,
+          "reciprocal_rank": 0.09511784511784512,
+          "precision": 0.15
+        },
+        "50": {
+          "recall": 0.7222222222222222,
+          "ndcg": 0.30756086413035477,
+          "reciprocal_rank": 0.09511784511784512,
+          "precision": 0.08666666666666667
+        }
+      },
+      "qwen8b_top20": {
+        "5": {
+          "recall": 0.1111111111111111,
+          "ndcg": 0.07821312100379274,
+          "reciprocal_rank": 0.1111111111111111,
+          "precision": 0.06666666666666667
+        },
+        "10": {
+          "recall": 0.2777777777777778,
+          "ndcg": 0.15146094677729496,
+          "reciprocal_rank": 0.14444444444444443,
+          "precision": 0.06666666666666667
+        },
+        "20": {
+          "recall": 0.5888888888888889,
+          "ndcg": 0.29037270350860955,
+          "reciprocal_rank": 0.17222222222222222,
+          "precision": 0.15
+        },
+        "50": {
+          "recall": 0.7222222222222222,
+          "ndcg": 0.3473427711971577,
+          "reciprocal_rank": 0.17222222222222222,
+          "precision": 0.08666666666666667
+        }
+      },
+      "qwen8b_top16_matched_candidates": {
+        "5": {
+          "recall": 0.1111111111111111,
+          "ndcg": 0.07821312100379274,
+          "reciprocal_rank": 0.1111111111111111,
+          "precision": 0.06666666666666667
+        },
+        "10": {
+          "recall": 0.3888888888888889,
+          "ndcg": 0.19667827125477755,
+          "reciprocal_rank": 0.14444444444444443,
+          "precision": 0.1
+        },
+        "20": {
+          "recall": 0.5888888888888889,
+          "ndcg": 0.2929630869176989,
+          "reciprocal_rank": 0.17474747474747473,
+          "precision": 0.15
+        },
+        "50": {
+          "recall": 0.7222222222222222,
+          "ndcg": 0.349933154606247,
+          "reciprocal_rank": 0.17474747474747473,
+          "precision": 0.08666666666666667
+        }
+      },
+      "jev_q4_top16": {
+        "5": {
+          "recall": 0.1111111111111111,
+          "ndcg": 0.06051393084578422,
+          "reciprocal_rank": 0.06666666666666667,
+          "precision": 0.06666666666666667
+        },
+        "10": {
+          "recall": 0.45555555555555555,
+          "ndcg": 0.2417881351185747,
+          "reciprocal_rank": 0.15132275132275133,
+          "precision": 0.16666666666666669
+        },
+        "20": {
+          "recall": 0.5888888888888889,
+          "ndcg": 0.29388456352158815,
+          "reciprocal_rank": 0.15132275132275133,
+          "precision": 0.15
+        },
+        "50": {
+          "recall": 0.7222222222222222,
+          "ndcg": 0.35085463121013627,
+          "reciprocal_rank": 0.15132275132275133,
+          "precision": 0.08666666666666667
+        }
+      }
+    },
+    "per_query_metrics": [
+      {
+        "query_id": 0,
+        "method": "evie",
+        "k": 5,
+        "relevant_pages": 10,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "evie",
+        "k": 10,
+        "relevant_pages": 10,
+        "retrieved_pages": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.2,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.09556982176532473
+      },
+      {
+        "query_id": 0,
+        "method": "evie",
+        "k": 20,
+        "relevant_pages": 10,
+        "retrieved_pages": 20,
+        "hits": 6,
+        "precision": 0.3,
+        "recall": 0.6,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.28965058347755057
+      },
+      {
+        "query_id": 0,
+        "method": "evie",
+        "k": 50,
+        "relevant_pages": 10,
+        "retrieved_pages": 50,
+        "hits": 10,
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.460560786543195
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top20",
+        "k": 5,
+        "relevant_pages": 10,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top20",
+        "k": 10,
+        "relevant_pages": 10,
+        "retrieved_pages": 10,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top20",
+        "k": 20,
+        "relevant_pages": 10,
+        "retrieved_pages": 20,
+        "hits": 6,
+        "precision": 0.3,
+        "recall": 0.6,
+        "reciprocal_rank": 0.08333333333333333,
+        "ndcg": 0.2858332800257466
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top20",
+        "k": 50,
+        "relevant_pages": 10,
+        "retrieved_pages": 50,
+        "hits": 10,
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.08333333333333333,
+        "ndcg": 0.4567434830913909
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 5,
+        "relevant_pages": 10,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 10,
+        "relevant_pages": 10,
+        "retrieved_pages": 10,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 20,
+        "relevant_pages": 10,
+        "retrieved_pages": 20,
+        "hits": 6,
+        "precision": 0.3,
+        "recall": 0.6,
+        "reciprocal_rank": 0.09090909090909091,
+        "ndcg": 0.2888544469887641
+      },
+      {
+        "query_id": 0,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 50,
+        "relevant_pages": 10,
+        "retrieved_pages": 50,
+        "hits": 10,
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.09090909090909091,
+        "ndcg": 0.4597646500544085
+      },
+      {
+        "query_id": 0,
+        "method": "jev_q4_top16",
+        "k": 5,
+        "relevant_pages": 10,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 0,
+        "method": "jev_q4_top16",
+        "k": 10,
+        "relevant_pages": 10,
+        "retrieved_pages": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.2,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.1423858128581493
+      },
+      {
+        "query_id": 0,
+        "method": "jev_q4_top16",
+        "k": 20,
+        "relevant_pages": 10,
+        "retrieved_pages": 20,
+        "hits": 6,
+        "precision": 0.3,
+        "recall": 0.6,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.29867509806718967
+      },
+      {
+        "query_id": 0,
+        "method": "jev_q4_top16",
+        "k": 50,
+        "relevant_pages": 10,
+        "retrieved_pages": 50,
+        "hits": 10,
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.1111111111111111,
+        "ndcg": 0.46958530113283403
+      },
+      {
+        "query_id": 5,
+        "method": "evie",
+        "k": 5,
+        "relevant_pages": 2,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 5,
+        "method": "evie",
+        "k": 10,
+        "relevant_pages": 2,
+        "retrieved_pages": 10,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 5,
+        "method": "evie",
+        "k": 20,
+        "relevant_pages": 2,
+        "retrieved_pages": 20,
+        "hits": 1,
+        "precision": 0.05,
+        "recall": 0.5,
+        "reciprocal_rank": 0.09090909090909091,
+        "ndcg": 0.21204894982275216
+      },
+      {
+        "query_id": 5,
+        "method": "evie",
+        "k": 50,
+        "relevant_pages": 2,
+        "retrieved_pages": 50,
+        "hits": 1,
+        "precision": 0.02,
+        "recall": 0.5,
+        "reciprocal_rank": 0.09090909090909091,
+        "ndcg": 0.21204894982275216
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top20",
+        "k": 5,
+        "relevant_pages": 2,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top20",
+        "k": 10,
+        "relevant_pages": 2,
+        "retrieved_pages": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top20",
+        "k": 20,
+        "relevant_pages": 2,
+        "retrieved_pages": 20,
+        "hits": 1,
+        "precision": 0.05,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top20",
+        "k": 50,
+        "relevant_pages": 2,
+        "retrieved_pages": 50,
+        "hits": 1,
+        "precision": 0.02,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 5,
+        "relevant_pages": 2,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 10,
+        "relevant_pages": 2,
+        "retrieved_pages": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 20,
+        "relevant_pages": 2,
+        "retrieved_pages": 20,
+        "hits": 1,
+        "precision": 0.05,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 50,
+        "relevant_pages": 2,
+        "retrieved_pages": 50,
+        "hits": 1,
+        "precision": 0.02,
+        "recall": 0.5,
+        "reciprocal_rank": 0.1,
+        "ndcg": 0.21974347732050664
+      },
+      {
+        "query_id": 5,
+        "method": "jev_q4_top16",
+        "k": 5,
+        "relevant_pages": 2,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 5,
+        "method": "jev_q4_top16",
+        "k": 10,
+        "relevant_pages": 2,
+        "retrieved_pages": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.14285714285714285,
+        "ndcg": 0.25339584447728947
+      },
+      {
+        "query_id": 5,
+        "method": "jev_q4_top16",
+        "k": 20,
+        "relevant_pages": 2,
+        "retrieved_pages": 20,
+        "hits": 1,
+        "precision": 0.05,
+        "recall": 0.5,
+        "reciprocal_rank": 0.14285714285714285,
+        "ndcg": 0.25339584447728947
+      },
+      {
+        "query_id": 5,
+        "method": "jev_q4_top16",
+        "k": 50,
+        "relevant_pages": 2,
+        "retrieved_pages": 50,
+        "hits": 1,
+        "precision": 0.02,
+        "recall": 0.5,
+        "reciprocal_rank": 0.14285714285714285,
+        "ndcg": 0.25339584447728947
+      },
+      {
+        "query_id": 1585,
+        "method": "evie",
+        "k": 5,
+        "relevant_pages": 3,
+        "retrieved_pages": 5,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 1585,
+        "method": "evie",
+        "k": 10,
+        "relevant_pages": 3,
+        "retrieved_pages": 10,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query_id": 1585,
+        "method": "evie",
+        "k": 20,
+        "relevant_pages": 3,
+        "retrieved_pages": 20,
+        "hits": 2,
+        "precision": 0.1,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.08333333333333333,
+        "ndcg": 0.2500728560251171
+      },
+      {
+        "query_id": 1585,
+        "method": "evie",
+        "k": 50,
+        "relevant_pages": 3,
+        "retrieved_pages": 50,
+        "hits": 2,
+        "precision": 0.04,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.08333333333333333,
+        "ndcg": 0.2500728560251171
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top20",
+        "k": 5,
+        "relevant_pages": 3,
+        "retrieved_pages": 5,
+        "hits": 1,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.23463936301137822
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top20",
+        "k": 10,
+        "relevant_pages": 3,
+        "retrieved_pages": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.23463936301137822
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top20",
+        "k": 20,
+        "relevant_pages": 3,
+        "retrieved_pages": 20,
+        "hits": 2,
+        "precision": 0.1,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.3655413531795754
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top20",
+        "k": 50,
+        "relevant_pages": 3,
+        "retrieved_pages": 50,
+        "hits": 2,
+        "precision": 0.04,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.3655413531795754
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 5,
+        "relevant_pages": 3,
+        "retrieved_pages": 5,
+        "hits": 1,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.23463936301137822
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 10,
+        "relevant_pages": 3,
+        "retrieved_pages": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.370291336443826
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 20,
+        "relevant_pages": 3,
+        "retrieved_pages": 20,
+        "hits": 2,
+        "precision": 0.1,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.370291336443826
+      },
+      {
+        "query_id": 1585,
+        "method": "qwen8b_top16_matched_candidates",
+        "k": 50,
+        "relevant_pages": 3,
+        "retrieved_pages": 50,
+        "hits": 2,
+        "precision": 0.04,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg": 0.370291336443826
+      },
+      {
+        "query_id": 1585,
+        "method": "jev_q4_top16",
+        "k": 5,
+        "relevant_pages": 3,
+        "retrieved_pages": 5,
+        "hits": 1,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 0.2,
+        "ndcg": 0.18154179253735267
+      },
+      {
+        "query_id": 1585,
+        "method": "jev_q4_top16",
+        "k": 10,
+        "relevant_pages": 3,
+        "retrieved_pages": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.2,
+        "ndcg": 0.3295827480202853
+      },
+      {
+        "query_id": 1585,
+        "method": "jev_q4_top16",
+        "k": 20,
+        "relevant_pages": 3,
+        "retrieved_pages": 20,
+        "hits": 2,
+        "precision": 0.1,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.2,
+        "ndcg": 0.3295827480202853
+      },
+      {
+        "query_id": 1585,
+        "method": "jev_q4_top16",
+        "k": 50,
+        "relevant_pages": 3,
+        "retrieved_pages": 50,
+        "hits": 2,
+        "precision": 0.04,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 0.2,
+        "ndcg": 0.3295827480202853
+      }
+    ],
+    "conventions": "Linear relevance gain, log2 discount, positive grade >0, unjudged=0; reciprocal_rank is cut at K",
+    "note": "Labels are provided only to this CPU evaluation worker, never to the GPU decision model."
+  },
+  "timings": [
+    {
+      "query_id": 0,
+      "median_decision_seconds": 7.152751353000003,
+      "median_render_seconds": 0.5882824019999973,
+      "median_backend_seconds": 7.739748172999995,
+      "median_client_seconds": 7.839771207887679,
+      "top16_order_stable": true
+    },
+    {
+      "query_id": 5,
+      "median_decision_seconds": 6.274533805000004,
+      "median_render_seconds": 0.3435101560000007,
+      "median_backend_seconds": 6.626422806999997,
+      "median_client_seconds": 6.814542584121227,
+      "top16_order_stable": true
+    },
+    {
+      "query_id": 1585,
+      "median_decision_seconds": 7.643101621,
+      "median_render_seconds": 0.9653441140000041,
+      "median_backend_seconds": 8.614109235,
+      "median_client_seconds": 8.707565916702151,
+      "top16_order_stable": true
+    }
+  ],
+  "mean_query_median_decision_seconds": 7.023462259666669,
+  "mean_query_median_backend_seconds": 7.660093404999998,
+  "validation": {
+    "image_contrast_probes_passed": true,
+    "measured_decision_calls": 9,
+    "warmup_calls_excluded": 1,
+    "no_truncation_reported_all_calls": true,
+    "local_and_modal_cpu_metrics_match": true,
+    "gpu_app_stopped": true,
+    "gpu_tasks_after_run": 0
+  },
+  "usage": [
+    {
+      "query_id": 0,
+      "trial": 0,
+      "input_tokens": 9728,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 0,
+      "trial": 1,
+      "input_tokens": 9728,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 0,
+      "trial": 2,
+      "input_tokens": 9728,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 1585,
+      "trial": 0,
+      "input_tokens": 10320,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 1585,
+      "trial": 1,
+      "input_tokens": 10320,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 1585,
+      "trial": 2,
+      "input_tokens": 10320,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 5,
+      "trial": 0,
+      "input_tokens": 8700,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 5,
+      "trial": 1,
+      "input_tokens": 8700,
+      "output_tokens": 0
+    },
+    {
+      "query_id": 5,
+      "trial": 2,
+      "input_tokens": 8700,
+      "output_tokens": 0
+    }
+  ],
+  "runtime_caveats": [
+    "Patched llama.cpp emitted non-consecutive-position warnings during multi-image processing. Logs are retained locally; multimodal BF16 parity is not established.",
+    "The converted upstream BF16 model revision is not pinned by the quantizer; the GGUF revision and exact file hashes are pinned here.",
+    "Published BF16/vLLM pipeline results are not reproduced by this Q4/llama.cpp pilot."
+  ],
+  "notes": [
+    "No document embeddings regenerated; only JEV is loaded on the GPU.",
+    "Existing EVIE rankings reused; reported timing excludes EVIE query encoding and search.",
+    "Q4 GGUF + BF16 projector + patched llama.cpp is not the published BF16 vLLM setup.",
+    "Qwen baseline reranks 20 pages; JEV reranks 16. Treat as pipeline comparison, not an isolated model ablation.",
+    "Reference labels are withheld from the GPU model and supplied only to post-hoc local/Modal CPU evaluation."
+  ],
+  "evaluation_source_sha256": "ff3144c1deab51a5751adf0f9da79eab34041371e83cd5d823679b91c34c6dbd"
+}
