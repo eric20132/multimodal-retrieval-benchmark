@@ -11,6 +11,10 @@
     "official/rankings/evie-qwen3-vl-reranker-8b.jsonl": "785cb9bc7d91e83bd4223a57ceb6c06aee4d8e96883fe0ca575fbc3c715067e3",
     "replay_settings.json": "fa29b46db136bf9f676da8d3c6d6a4affa94bb50d15cb0105785663421b38b39",
     "latency/batched_reranking_pilot.json": "679a55d67b45296ea63b288b7a9dc86427174a3b409063d88cd2cd0f368e32cc",
-    "dev/jev_int4_pilot.json": "5c7593b049dc8124fbc7616e2cf7b9b100fc8f1f6ab7206ff99e27e505a6ce58"
+    "dev/jev_int4_pilot.json": "5c7593b049dc8124fbc7616e2cf7b9b100fc8f1f6ab7206ff99e27e505a6ce58",
+    "dev/agentic_codex_gpt_pilot.json": "af4c4af05d01faacc547143244f6b82f9c4698e657542e17594d6d0398b5d849",
+    "dev/agentic_glimmer_pilot.json": "e4ed5c74459b25157826ed025059957fd5c1df476bfae0af90886be77bebea77",
+    "diagnostics/agentic_worst10_gpt.json": "3feec40f34fd3598d4bf62404b1db9bdbc7d7623630f276e99d796e7b0cdae5d",
+    "diagnostics/agentic_worst10_gpt_top10.json": "7d2382b3950ccaf23cfa1268cf4e80b9e78571d88c3ade38c2c04cb12716ae36"
   }
 }

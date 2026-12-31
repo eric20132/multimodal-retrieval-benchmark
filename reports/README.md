@@ -23,6 +23,20 @@ relicense those materials.
 - `dev/jev_int4_pilot.json`: a separate three-question JEV Q4 top-16 pilot,
   including a Qwen baseline over matched candidates and Modal CPU evaluation.
   These metrics are not full-Dev or full-English benchmark results.
+- `dev/agentic_codex_gpt_pilot.json`: ten fixed Dev questions with Codex CLI
+  (`gpt-6.1-sol`) and EVIE search/page tools, without a dedicated reranker.
+  Contains matched single-search and multi-search RRF comparisons; this is
+  not the Glimmer decision model or a full-English leaderboard result.
+- `dev/agentic_glimmer_pilot.json`: the same ten Dev IDs using self-hosted
+  Glimmer Q4 and EVIE on one A100 80GB, with native Responses API checks and
+  an explicit audit of baseline differences from the earlier L40S experiment.
+- `diagnostics/agentic_worst10_gpt.json`: a separate GPT/Codex diagnostic on
+  ten questions selected by the lowest published EVIE nDCG@10 across all 283
+  English IDs. This qrels-informed, failure-selected sample is not an unbiased
+  benchmark estimate. Includes candidate-recovery and final-ranking diagnostics.
+- `diagnostics/agentic_worst10_gpt_top10.json`: the same ten failure-selected
+  IDs with every search fixed to ten returned pages instead of fifty. Includes
+  the paired search-depth comparison; this is not a full-benchmark result.
 - `latency/single_l40s_query_0.json`: three warm, recomputed trials of one
   development query, excluding initialization and answer generation.
 - `latency/batched_reranking_pilot.json`: exploratory three-query comparison of

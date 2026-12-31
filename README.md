@@ -136,6 +136,8 @@ For the exploratory comparison of serial top-20 versus batched top-50
 reranking, see [the batching pilot](docs/batched-reranking.md).
 The separate [JEV Q4 pilot](docs/jev-int4.md) tests joint top-16 reranking using
 existing EVIE candidates on Modal.
+The [agentic retrieval pilot](docs/agentic-retrieval.md) instead uses Codex CLI
+with EVIE search/page-image tools and no reranker on ten fixed Dev questions.
 
 ## Repository guide
 

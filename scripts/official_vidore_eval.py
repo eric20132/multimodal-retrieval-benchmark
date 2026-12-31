@@ -83,7 +83,7 @@ def evaluate(payload):
               "pytrec_eval_distribution": "pytrec-eval-terrier", "pytrec_eval_version": version("pytrec-eval-terrier"),
               "metrics": METRICS, "query_count": len(ids), "corpus_count": len(corpus_ids),
               "scope": payload.get("scope"), "protocol_sha256": payload.get("protocol_sha256"), "methods": {},
-              "note": "Official evaluator ranking replay, track_time=False. No end-to-end CLI indexing/search timing or leaderboard submission is claimed. recip_rank is over the supplied top-50 run, not MRR@10."}
+              "note": "Official evaluator ranking replay, track_time=False. No end-to-end CLI indexing/search timing or leaderboard submission is claimed. recip_rank is over each supplied run's depth: top-10 runs yield MRR@10; published top-50 runs yield MRR over 50."}
     for name, run in payload["runs"].items():
         if set(run) != set(ids) or any(not docs or not set(docs) <= allowed for docs in run.values()):
             raise ValueError("Run coverage differs")

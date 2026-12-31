@@ -33,12 +33,11 @@ def score_packed(query, packed, device):
 
 
 class ResidentRetriever:
-    def __init__(self, root, expected_gpu="L40S"):
+    def __init__(self, root, expected_gpu="L40S", *, load_reranker=True):
         from colpali_engine.models import ColQwen3_5, ColQwen3_5Processor
         from colpali_engine.models.qwen3_5.colqwen3_5.modeling_colqwen3_5 import set_active_head
         from huggingface_hub import snapshot_download
         from evie_pilot import MODEL_ID, MODEL_REVISION, DIMENSION, VISUAL_TOKENS, read_array
-        from rerank_evie import model_config, MIN_PIXELS, MAX_PIXELS, MAX_LENGTH, INSTRUCTION
 
         if not torch.cuda.is_available() or expected_gpu not in torch.cuda.get_device_name(0):
             raise RuntimeError(f"Expected NVIDIA {expected_gpu}")
@@ -90,24 +89,66 @@ class ResidentRetriever:
         self.encoder.enable_bidirectional_attention()
         set_active_head(self.encoder, DIMENSION)
         self.processor = ColQwen3_5Processor.from_pretrained(snapshot, max_num_visual_tokens=VISUAL_TOKENS)
-        config = model_config("8b")
-        snapshot = Path(snapshot_download(config["model_id"], revision=config["revision"],
-                        cache_dir="/reranker/hf/8b/hub", local_files_only=True,
-                        allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja", "scripts/qwen3_vl_reranker.py"]))
-        script = snapshot / "scripts/qwen3_vl_reranker.py"
-        if hashlib.sha256(script.read_bytes()).hexdigest() != config["source_sha256"]:
-            raise ValueError("Reranker source checksum differs")
-        spec = importlib.util.spec_from_file_location("official_qwen_reranker", script)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        self.ranker = module.Qwen3VLReranker(str(snapshot), torch_dtype=torch.bfloat16,
-                    attn_implementation="sdpa", local_files_only=True, max_length=MAX_LENGTH,
-                    min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, default_instruction=INSTRUCTION)
+        self.ranker = None
+        if load_reranker:
+            from rerank_evie import model_config, MIN_PIXELS, MAX_PIXELS, MAX_LENGTH, INSTRUCTION
+            config = model_config("8b")
+            snapshot = Path(snapshot_download(config["model_id"], revision=config["revision"],
+                            cache_dir="/reranker/hf/8b/hub", local_files_only=True,
+                            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja", "scripts/qwen3_vl_reranker.py"]))
+            script = snapshot / "scripts/qwen3_vl_reranker.py"
+            if hashlib.sha256(script.read_bytes()).hexdigest() != config["source_sha256"]:
+                raise ValueError("Reranker source checksum differs")
+            spec = importlib.util.spec_from_file_location("official_qwen_reranker", script)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            self.ranker = module.Qwen3VLReranker(str(snapshot), torch_dtype=torch.bfloat16,
+                        attn_implementation="sdpa", local_files_only=True, max_length=MAX_LENGTH,
+                        min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, default_instruction=INSTRUCTION)
         torch.cuda.synchronize()
-        if next(self.encoder.parameters()).dtype != torch.float16 or next(self.ranker.model.parameters()).dtype != torch.bfloat16:
-            raise ValueError("Unexpected model precision")
+        if next(self.encoder.parameters()).dtype != torch.float16:
+            raise ValueError("Unexpected encoder precision")
+        if self.ranker is not None and next(self.ranker.model.parameters()).dtype != torch.bfloat16:
+            raise ValueError("Unexpected reranker precision")
         self.model_load_seconds = perf_counter() - started
         self.calls = 0
+
+    def search(self, question, top_k=50):
+        """Fresh full-corpus EVIE search without rendering or reranker inference."""
+        from evie_pilot import validate_vectors
+
+        if not isinstance(question, str) or not question.strip() or len(question) > 2000:
+            raise ValueError("Use a nonempty query of at most 2000 characters")
+        if type(top_k) is not int or not 1 <= top_k <= 50:
+            raise ValueError("Use top_k between 1 and 50")
+        torch.cuda.synchronize()
+        started = perf_counter()
+        batch = self.processor.process_queries([question])
+        batch = {k: v.to("cuda", dtype=torch.float16 if v.is_floating_point() else v.dtype)
+                 for k, v in batch.items()}
+        self.encoder.rope_deltas = None
+        with torch.inference_mode():
+            embedded = self.encoder(**batch)[0][batch["attention_mask"][0].bool()]
+        query_array = embedded.float().cpu().numpy().astype(np.float16)
+        validate_vectors(query_array)
+        query = torch.from_numpy(query_array).to("cuda").float()
+        torch.cuda.synchronize()
+        encoding_seconds = perf_counter() - started
+        scores = score_packed(query, self.packed, "cuda")
+        ids = np.array([r["page"]["corpus_id"] for r in self.records])
+        if not np.isfinite(scores).all():
+            raise ValueError("Nonfinite page scores")
+        order = np.lexsort((ids, -scores))[:top_k]
+        results = [{"rank": rank, "corpus_id": int(ids[col]),
+                    "doc_id": self.records[col]["page"]["doc_id"],
+                    "file_name": self.records[col]["page"]["file_name"],
+                    "page_number_in_doc": self.records[col]["page"]["page_number_in_doc"],
+                    "score": float(scores[col])} for rank, col in enumerate(order, 1)]
+        torch.cuda.synchronize()
+        seconds = perf_counter() - started
+        return {"results": results, "encoding_seconds": encoding_seconds,
+                "search_seconds": seconds - encoding_seconds, "seconds": seconds,
+                "reranker_loaded": self.ranker is not None}
 
     def query(self, question, rerank_top_n=20, rerank_batch_size=1):
         import pymupdf
@@ -115,6 +156,8 @@ class ResidentRetriever:
         from evie_pilot import validate_vectors, DPI
         from rerank_batching import score_images
 
+        if self.ranker is None:
+            raise RuntimeError("Reranker was not loaded; use search()")
         if rerank_top_n not in (20, 50) or rerank_batch_size not in (1, 2, 4, 8):
             raise ValueError("Use top 20/50 and batch size 1/2/4/8")
 

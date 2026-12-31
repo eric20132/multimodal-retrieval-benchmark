@@ -28,6 +28,9 @@ their inclusion in this reference table does not grant additional permissions.
 | JEV / AutoTrust decision model | https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B |
 | Atlas3D JEV Q4 GGUF conversion and runtime patch | https://huggingface.co/Atlas3D/JEV-27B-VL-GGUF |
 | llama.cpp runtime | https://github.com/ggml-org/llama.cpp |
+| VisAgentRet (agentic retrieval design reference) | https://github.com/Ryenhails/visagentret |
+| Codex CLI harness | https://github.com/openai/codex |
+| Muse Glimmer Q4 model and vision projector | https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF |
 | Modal | https://modal.com/ |
 
 Model revisions and runtime settings for the selected pipeline are recorded in
