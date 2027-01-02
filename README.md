@@ -139,12 +139,30 @@ existing EVIE candidates on Modal.
 The [agentic retrieval pilot](docs/agentic-retrieval.md) instead uses Codex CLI
 with EVIE search/page-image tools and no reranker on ten fixed Dev questions.
 
+## Local evidence workspace
+
+An optional Gradio UI combines a conversation with page thumbnails, saved
+rankings, document/page metadata and a page inspector. Chat messages describe
+retrieval results rather than generating answers. Its default mode makes no model,
+GPU or API calls:
+
+```bash
+uv sync --frozen --extra demo
+uv run --extra demo python -m scripts.gradio_demo
+```
+
+Open `http://127.0.0.1:7860`. Existing local dataset metadata and PDFs supply
+questions and previews. An explicit `--enable-live` flag adds fresh EVIE search
+through the existing Modal worker; **Modal GPU charges apply**. See
+[setup, modes and cost boundaries](docs/gradio-demo.md).
+
 ## Repository guide
 
 | Path | Purpose |
 |---|---|
 | `scripts/` | Extraction, indexing, search, reranking, evaluation and Modal workers |
 | `configs/` | Reproducible query split |
+| `assets/` | Styling for the optional local Gradio workspace |
 | `reports/` | Published rankings, metrics and provenance; no document content |
 | `tests/` | Input integrity, retrieval/evaluation logic and checkpoint checks |
 | `docs/` | Method details, reproduction and interpretation |

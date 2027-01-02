@@ -19,3 +19,8 @@ dependencies = [
     "torchvision>=0.29.2",
     "transformers>=5.27.1",
 ]
+
+[project.optional-dependencies]
+demo = [
+    "gradio>=6,<7",
+]

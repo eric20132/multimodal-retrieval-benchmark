@@ -32,6 +32,7 @@ their inclusion in this reference table does not grant additional permissions.
 | Codex CLI harness | https://github.com/openai/codex |
 | Muse Glimmer Q4 model and vision projector | https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF |
 | Modal | https://modal.com/ |
+| Gradio (optional demo UI; Apache-2.0) | https://github.com/gradio-app/gradio |
 
 Model revisions and runtime settings for the selected pipeline are recorded in
 `reports/official/frozen_protocol.json`. The evaluator adapter downloads pinned
